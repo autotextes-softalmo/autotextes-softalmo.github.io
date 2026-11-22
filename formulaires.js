@@ -8,9 +8,6 @@ window.FORMULAIRES = [
     id: "cs-base-besancon",
     nom: "CS BASE (CHU de Besançon)",
     calibration: "2026-11-18",
-    remarques: [
-      "Dans Softalmo, un champ d'une ligne est remplacé par l'autotexte ; une zone de texte reçoit le texte à la suite de son contenu."
-    ],
     champs: {
       interne: ["Interne", "ligne"],
       senior: ["Médecin senior", "ligne"],
@@ -142,9 +139,8 @@ window.FORMULAIRES = [
         { c: "motilite", lignes: 3 },
         { c: "commentaire", lignes: 2 }
       ] },
-      { id: "conclusions", titre: "Conclusions", teinte: "rose", cols: 1, cellules: [
-        { c: "conclusion", lignes: 10 }, { c: "rdv", lignes: 3 },
-        { note: "Traitement prescrit : hors du parcours de tabulation, à remplir à la main dans Softalmo." }
+      { id: "conclusions", titre: "Conclusion", teinte: "rose", cols: 1, cellules: [
+        { c: "conclusion", lignes: 10 }, { c: "rdv", lignes: 3 }
       ] }
     ]
   }

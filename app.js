@@ -379,12 +379,6 @@
       choisirFormulaire(sel.value);
     });
     $("#copier").addEventListener("click", function () { copier(courant(), $("#copier .etiquette")); });
-    document.addEventListener("keydown", function (e) {
-      if (e.ctrlKey && e.shiftKey && !e.altKey && (e.key === "C" || e.key === "c") && !$("#vue-editeur").hidden && courant()) {
-        e.preventDefault();
-        copier(courant(), $("#copier .etiquette"));
-      }
-    });
     $("#alertes-masquer").addEventListener("click", function () { afficherAlertes([]); });
     $("#effacer").addEventListener("click", function () {
       if (confirm("Effacer toute la feuille ?")) { remplir({}); afficherAlertes([]); }
