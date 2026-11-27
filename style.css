@@ -80,6 +80,8 @@ button:disabled { opacity: .5; cursor: default; }
 .teinte-gris { --bandeau: #e6e9ee; --fond-zone: #ffffff; --bord-zone: #cfd4dc; --titre-zone: #353a42; }
 .teinte-jaune { --bandeau: #fbf0c4; --fond-zone: #fffcef; --bord-zone: #e3d08a; --titre-zone: #5b4a10; }
 .teinte-orange { --bandeau: #fbe4cc; --fond-zone: #fff8f1; --bord-zone: #e6bf98; --titre-zone: #6b3a0c; }
+.teinte-bleu { --bandeau: #d7e4f6; --fond-zone: #f5f9fe; --bord-zone: #a9c0e3; --titre-zone: #1e3a66; }
+.teinte-vert { --bandeau: #d4efd6; --fond-zone: #f4fbf4; --bord-zone: #9fd1a4; --titre-zone: #1f5127; }
 .teinte-rose { --bandeau: #f8d7de; --fond-zone: #fff6f8; --bord-zone: #e3aab5; --titre-zone: #6d1f30; }
 
 .grille { display: grid; gap: 12px; padding: 12px 14px; align-content: start; }

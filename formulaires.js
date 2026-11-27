@@ -113,7 +113,7 @@ window.FORMULAIRES = [
     // calée sur la hauteur de la zone principale ; "autotexte" y place le bloc Autotexte, la dernière zone s'étire.
     // Zone « grille » : cols = nombre de colonnes ; cellule { c: champ, span, lignes, lib } ou { note }.
     // Zone « bilaterale » : lignes { lib, od, og, lignes } (OD | libellé | OG) ou { c, lignes } sur toute la largeur.
-    // lignes = hauteur d'une zone de texte. Teinte : gris, jaune, orange, rose.
+    // lignes = hauteur d'une zone de texte. Teinte : gris, jaune, orange, rose, bleu, vert.
     // Non affichés (arrêts gardés dans « ordre ») : avis, réfraction, pression, acuité, laser flare, RNFL, CMT, diagnostics marquants.
     page: [
       { zones: ["equipe"] },
@@ -141,6 +141,63 @@ window.FORMULAIRES = [
       ] },
       { id: "conclusions", titre: "Conclusion", teinte: "rose", cols: 1, cellules: [
         { c: "conclusion", lignes: 10 }, { c: "rdv", lignes: 3 }
+      ] }
+    ]
+  },
+  {
+    id: "bloc-besancon",
+    nom: "BLOC (CHU de Besançon)",
+    calibration: "2026-11-27",
+    champs: {
+      chirurgien: ["Chirurgien", "ligne"],
+      assistant: ["Assistant", "ligne"],
+      infirmiere: ["Infirmière", "ligne"],
+      anesthesiste: ["Anesthésiste", "ligne"],
+      anesthesie: ["Anesthésie", "ligne"],
+      acte_od: ["Acte pratiqué OD", "zone"],
+      acte_og: ["Acte pratiqué OG", "zone"],
+      diag_od: ["Diagnostic marquant OD", "zone"],
+      diag_og: ["Diagnostic marquant OG", "zone"],
+      rdv: ["Rendez-vous post-opératoire", "ligne"],
+      position: ["Position post-opératoire", "zone"],
+      tt_od: ["Traitement post-opératoire OD", "zone"],
+      tt_og: ["Traitement post-opératoire OG", "zone"],
+      cr_od: ["Compte-rendu opératoire OD", "zone"],
+      cr_og: ["Compte-rendu opératoire OG", "zone"]
+    },
+    // Calibration : cycle de 105 arrêts ; après le compte-rendu OG (19), 86 arrêts invisibles hors feuille, puis retour à « Chirurgien ».
+    ordre: [
+      "chirurgien", "assistant", "infirmiere", "anesthesiste", "anesthesie",
+      "acte_od", "acte_og", "diag_od", null, "diag_og",
+      "rdv", "position", null,
+      "tt_od", "tt_og",
+      null, null, "cr_od", "cr_og"
+    ],
+    remarques: [
+      "La case « Dilatation à la visite » et les listes « Compte-rendu opératoire » sont des arrêts traversés sans rien y écrire."
+    ],
+    page: [
+      { zones: ["equipe"] },
+      { zones: ["intervention"], droite: ["autotexte"] },
+      { zones: ["traitement"] },
+      { zones: ["compte_rendu"] }
+    ],
+    zones: [
+      { id: "equipe", titre: "Équipe", teinte: "bleu", cols: 6, cellules: [
+        { c: "chirurgien", span: 2 }, { c: "assistant", span: 2 }, { c: "infirmiere", span: 2 },
+        { c: "anesthesiste", span: 3 }, { c: "anesthesie", span: 3 }
+      ] },
+      { id: "intervention", titre: "Intervention", teinte: "jaune", type: "bilaterale", lignes: [
+        { lib: "Acte pratiqué", od: "acte_od", og: "acte_og", lignes: 2 },
+        { lib: "Diagnostic marquant", od: "diag_od", og: "diag_og", lignes: 2 },
+        { c: "rdv" },
+        { c: "position", lignes: 2 }
+      ] },
+      { id: "traitement", titre: "Traitement post-opératoire", teinte: "vert", type: "bilaterale", lignes: [
+        { lib: "Traitement", od: "tt_od", og: "tt_og", lignes: 4 }
+      ] },
+      { id: "compte_rendu", titre: "Compte-rendu opératoire", teinte: "gris", type: "bilaterale", lignes: [
+        { lib: "Compte-rendu", od: "cr_od", og: "cr_og", lignes: 14 }
       ] }
     ]
   }
