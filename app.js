@@ -126,16 +126,17 @@
   function zone(z) {
     var titre = el("h2", { id: "zone-" + z.id, texte: z.titre }), corps;
     if (z.type === "bilaterale") {
-      corps = el("div", { "class": "bilaterale" }, [
-        el("div", { "class": "entetes", "aria-hidden": "true" }, [el("span", { texte: "OD" }), el("span"), el("span", { texte: "OG" })])
-      ]);
+      // Les en-têtes OD | OG se placent juste avant la première ligne bilatérale.
+      var entetes = el("div", { "class": "entetes", "aria-hidden": "true" }, [el("span", { texte: "OD" }), el("span"), el("span", { texte: "OG" })]);
+      corps = el("div", { "class": "bilaterale" });
       z.lignes.forEach(function (l) {
         if (l.c) {
-          corps.appendChild(el("div", { "class": "ligne-unique" }, [
+          corps.appendChild(el("div", { "class": "ligne-unique" + (l.centre ? " centre" : "") }, [
             el("label", { "for": "champ-" + l.c, texte: l.lib || libelle(l.c) }),
             saisie(l.c, l.lignes)
           ]));
         } else {
+          if (!entetes.parentNode) corps.appendChild(entetes);
           corps.appendChild(el("div", { "class": "ligne-bilat" }, [
             saisie(l.od, l.lignes, l.lib + " OD"), el("span", { "class": "lib-ligne", texte: l.lib }), saisie(l.og, l.lignes, l.lib + " OG")
           ]));

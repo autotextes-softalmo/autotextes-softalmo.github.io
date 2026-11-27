@@ -96,6 +96,8 @@ button:disabled { opacity: .5; cursor: default; }
 .lib-ligne { align-self: center; text-align: center; font-size: 13px; font-weight: 700; color: #3d2a17; }
 .ligne-unique { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-top: 1px solid #f0dcc6; font-size: 13px; font-weight: 700; color: #3d2a17; }
 .ligne-unique > label { text-align: center; }
+.ligne-unique.centre > .conteneur-saisie { align-self: center; width: min(100%, 360px); }
+.bilaterale > .ligne-unique:first-child { border-top: 0; }
 
 /* Bloc Autotexte */
 .zone.autotexte { flex: none; overflow: visible; border-color: #9fb6ee; box-shadow: 0 4px 14px rgba(29, 78, 216, .08); --bandeau: var(--accent-fond); --titre-zone: var(--accent-texte); }

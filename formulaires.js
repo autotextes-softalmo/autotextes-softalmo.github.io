@@ -112,7 +112,7 @@ window.FORMULAIRES = [
     // Rangée : { zones: [...] } sur toute la largeur, ou { zones: [principale], droite: [...] } avec une colonne de droite
     // calée sur la hauteur de la zone principale ; "autotexte" y place le bloc Autotexte, la dernière zone s'étire.
     // Zone « grille » : cols = nombre de colonnes ; cellule { c: champ, span, lignes, lib } ou { note }.
-    // Zone « bilaterale » : lignes { lib, od, og, lignes } (OD | libellé | OG) ou { c, lignes } sur toute la largeur.
+    // Zone « bilaterale » : lignes { lib, od, og, lignes } (OD | libellé | OG) ou { c, lignes, centre } sur toute la largeur (centre : champ étroit centré).
     // lignes = hauteur d'une zone de texte. Teinte : gris, jaune, orange, rose, bleu, vert.
     // Non affichés (arrêts gardés dans « ordre ») : avis, réfraction, pression, acuité, laser flare, RNFL, CMT, diagnostics marquants.
     page: [
@@ -257,18 +257,18 @@ window.FORMULAIRES = [
     remarques: [
       "La liste Produit, l'identité du patient et le côté sont des arrêts traversés sans rien y écrire."
     ],
-    // Non affichés (arrêts gardés dans « ordre ») : ETDRS et acuité visuelle.
+    // Non affichés (arrêts gardés dans « ordre ») : ETDRS, acuité visuelle, HbA1c, signes fonctionnels.
     page: [
       { zones: ["consultation"] },
       { zones: ["ivt"], droite: ["autotexte"] },
       { zones: ["controle"] }
     ],
     zones: [
-      { id: "consultation", titre: "Consultation", teinte: "bleu", cols: 6, cellules: [
-        { c: "interpreteur", span: 2 }, { c: "pathologie", span: 3 }, { c: "hba1c" },
-        { c: "signes", span: 6, lignes: 2 }
+      { id: "consultation", titre: "Consultation", teinte: "bleu", cols: 3, cellules: [
+        { c: "interpreteur" }
       ] },
       { id: "ivt", titre: "IVT", teinte: "bleu", type: "bilaterale", lignes: [
+        { c: "pathologie", centre: true },
         { lib: "OCT", od: "oct_od", og: "oct_og", lignes: 3 },
         { lib: "Protocole", od: "protocole_od", og: "protocole_og" },
         { lib: "Ordonnance", od: "ordo_od", og: "ordo_og" },
