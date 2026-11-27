@@ -200,5 +200,84 @@ window.FORMULAIRES = [
         { lib: "Compte-rendu", od: "cr_od", og: "cr_og", lignes: 14 }
       ] }
     ]
+  },
+  {
+    id: "ivt-besancon",
+    nom: "IVT (CHU de Besançon)",
+    calibration: "2026-11-27",
+    champs: {
+      etdrs_od_4m: ["ETDRS 4M OD", "ligne"],
+      etdrs_od_1m: ["ETDRS 1M OD", "ligne"],
+      etdrs_od_score: ["ETDRS score OD", "ligne"],
+      etdrs_od_snellen: ["ETDRS équivalent Snellen OD", "ligne"],
+      etdrs_od_dec: ["ETDRS en décimal OD", "ligne"],
+      etdrs_og_4m: ["ETDRS 4M OG", "ligne"],
+      etdrs_og_1m: ["ETDRS 1M OG", "ligne"],
+      etdrs_og_score: ["ETDRS score OG", "ligne"],
+      etdrs_og_snellen: ["ETDRS équivalent Snellen OG", "ligne"],
+      etdrs_og_dec: ["ETDRS en décimal OG", "ligne"],
+      av_od: ["Acuité visuelle OD", "ligne"],
+      av_od_detail: ["Acuité visuelle OD (détail)", "ligne"],
+      av_og: ["Acuité visuelle OG", "ligne"],
+      av_og_detail: ["Acuité visuelle OG (détail)", "ligne"],
+      interpreteur: ["Interpréteur", "ligne"],
+      hba1c: ["HbA1c", "ligne"],
+      signes: ["Signes fonctionnels", "zone"],
+      pathologie: ["Pathologie", "ligne"],
+      oct_od: ["OCT OD", "zone"],
+      oct_og: ["OCT OG", "zone"],
+      protocole_od: ["Protocole OD", "ligne"],
+      protocole_og: ["Protocole OG", "ligne"],
+      injection_od: ["N° injection OD", "ligne"],
+      injection_og: ["N° injection OG", "ligne"],
+      decision_od: ["Décision OD", "zone"],
+      decision_og: ["Décision OG", "zone"],
+      rdv: ["Prochain RDV", "zone"],
+      allergies: ["Allergies", "ligne"],
+      ide: ["IDE", "ligne"],
+      injecteur: ["Injecteur", "ligne"],
+      lot_od: ["N° de lot OD", "ligne"],
+      lot_og: ["N° de lot OG", "ligne"]
+    },
+    // Calibration : cycle de 59 arrêts. Arrêt 1 hors de la capture (invisible), 41 à 59 invisibles hors feuille.
+    ordre: [
+      null,
+      "etdrs_od_4m", "etdrs_od_1m", "etdrs_od_score", "etdrs_od_snellen", "etdrs_od_dec",
+      "etdrs_og_4m", "etdrs_og_1m", "etdrs_og_score", "etdrs_og_snellen", "etdrs_og_dec",
+      "av_od", "av_od_detail", "av_og", "av_og_detail",
+      "interpreteur", "hba1c", "signes", "pathologie",
+      "oct_od", null, "oct_og",
+      "protocole_od", null, null, "injection_od", "decision_od",
+      "protocole_og", null, null, "injection_og", "decision_og",
+      "rdv", null, null,
+      "allergies", "ide", "injecteur", "lot_od", "lot_og"
+    ],
+    remarques: [
+      "Produit et ordonnance (listes remplies par Softalmo), identité du patient et côté sont des arrêts traversés sans rien y écrire."
+    ],
+    // Non affichés (arrêts gardés dans « ordre ») : ETDRS et acuité visuelle.
+    page: [
+      { zones: ["consultation"] },
+      { zones: ["ivt"], droite: ["autotexte"] },
+      { zones: ["controle"] }
+    ],
+    zones: [
+      { id: "consultation", titre: "Consultation", teinte: "bleu", cols: 6, cellules: [
+        { c: "interpreteur", span: 2 }, { c: "pathologie", span: 3 }, { c: "hba1c" },
+        { c: "signes", span: 6, lignes: 2 }
+      ] },
+      { id: "ivt", titre: "IVT", teinte: "bleu", type: "bilaterale", lignes: [
+        { lib: "OCT", od: "oct_od", og: "oct_og", lignes: 3 },
+        { lib: "Protocole", od: "protocole_od", og: "protocole_og" },
+        { lib: "N° injection", od: "injection_od", og: "injection_og" },
+        { lib: "Décision", od: "decision_od", og: "decision_og", lignes: 4 },
+        { c: "rdv", lignes: 3 }
+      ] },
+      { id: "controle", titre: "Contrôle", teinte: "jaune", cols: 6, cellules: [
+        { c: "allergies", span: 6 },
+        { c: "ide", span: 3 }, { c: "injecteur", span: 3 },
+        { c: "lot_od", span: 3 }, { c: "lot_og", span: 3 }
+      ] }
+    ]
   }
 ];
