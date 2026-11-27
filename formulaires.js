@@ -228,6 +228,8 @@ window.FORMULAIRES = [
       oct_og: ["OCT OG", "zone"],
       protocole_od: ["Protocole OD", "ligne"],
       protocole_og: ["Protocole OG", "ligne"],
+      ordo_od: ["Ordonnance OD", "zone"],
+      ordo_og: ["Ordonnance OG", "zone"],
       injection_od: ["N° injection OD", "ligne"],
       injection_og: ["N° injection OG", "ligne"],
       decision_od: ["Décision OD", "zone"],
@@ -247,13 +249,13 @@ window.FORMULAIRES = [
       "av_od", "av_od_detail", "av_og", "av_og_detail",
       "interpreteur", "hba1c", "signes", "pathologie",
       "oct_od", null, "oct_og",
-      "protocole_od", null, null, "injection_od", "decision_od",
-      "protocole_og", null, null, "injection_og", "decision_og",
+      "protocole_od", null, "ordo_od", "injection_od", "decision_od",
+      "protocole_og", null, "ordo_og", "injection_og", "decision_og",
       "rdv", null, null,
       "allergies", "ide", "injecteur", "lot_od", "lot_og"
     ],
     remarques: [
-      "Produit et ordonnance (listes remplies par Softalmo), identité du patient et côté sont des arrêts traversés sans rien y écrire."
+      "La liste Produit, l'identité du patient et le côté sont des arrêts traversés sans rien y écrire."
     ],
     // Non affichés (arrêts gardés dans « ordre ») : ETDRS et acuité visuelle.
     page: [
@@ -269,6 +271,7 @@ window.FORMULAIRES = [
       { id: "ivt", titre: "IVT", teinte: "bleu", type: "bilaterale", lignes: [
         { lib: "OCT", od: "oct_od", og: "oct_og", lignes: 3 },
         { lib: "Protocole", od: "protocole_od", og: "protocole_og" },
+        { lib: "Ordonnance", od: "ordo_od", og: "ordo_og", lignes: 2 },
         { lib: "N° injection", od: "injection_od", og: "injection_og" },
         { lib: "Décision", od: "decision_od", og: "decision_og", lignes: 4 },
         { c: "rdv", lignes: 3 }
